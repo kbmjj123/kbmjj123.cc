@@ -76,7 +76,7 @@ export function usePageSeo(opts: MaybeRefOrGetter<PageSeoOptions>) {
 		twitterDescription: computed(() => resolved.value.ogDescription)
   })
 	if(!resolved.value.ogImage){
-		defineOgImage('OgImageApp.takumi',{
+		defineOgImage('App.takumi',{
       title: resolved.value.ogTitle,
       description: resolved.value.ogDescription,
     })

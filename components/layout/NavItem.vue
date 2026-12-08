@@ -31,7 +31,7 @@ const emitClick = (e: MouseEvent) => emit('click', e)
 // Parse to into { path, query, hash }
 const parsed = computed(() => {
   const [pathAndQuery, hash] = props.to.split('#')
-  const [path, rawQuery] = pathAndQuery.split('?')
+  const [path, rawQuery] = (pathAndQuery ?? '').split('?')
   let p = path || '/'
   // Resolve relative hash anchors like "#trending" → path is current page
   if (props.to.startsWith('#') && !p.startsWith('/')) p = '/'

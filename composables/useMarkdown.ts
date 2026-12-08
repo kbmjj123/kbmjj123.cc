@@ -37,7 +37,7 @@ export function useMarkdown() {
     let tableRows: string[] = []
 
     for (let i = 0; i < lines.length; i++) {
-      const line = lines[i]
+      const line = lines[i] ?? ''
 
       // 表格分隔行（|---|---|）
       if (/^\|[\s:-]+\|/.test(line) && !line.includes('| ---')) {
@@ -60,7 +60,7 @@ export function useMarkdown() {
         if (tableRows.length > 0) {
           result.push('<table>')
           // 第一行作为表头
-          result.push(`<thead><tr>${tableRows[0].replace(/<td>/g, '<th>').replace(/<\/td>/g, '</th>')}</tr></thead>`)
+          result.push(`<thead><tr>${(tableRows[0] ?? '').replace(/<td>/g, '<th>').replace(/<\/td>/g, '</th>')}</tr></thead>`)
           if (tableRows.length > 1) {
             result.push(`<tbody>${tableRows.slice(1).map(r => `<tr>${r}</tr>`).join('')}</tbody>`)
           }
@@ -75,7 +75,7 @@ export function useMarkdown() {
       // 标题
       const headingMatch = line.match(/^(#{1,4})\s+(.+)$/)
       if (headingMatch) {
-        const level = headingMatch[1].length
+        const level = (headingMatch[1] ?? '').length
         result.push(`<h${level}>${headingMatch[2]}</h${level}>`)
         inList = false
         continue
@@ -108,7 +108,7 @@ export function useMarkdown() {
     if (inList) result.push('</ul>')
     if (inTable && tableRows.length > 0) {
       result.push('<table>')
-      result.push(`<thead><tr>${tableRows[0].replace(/<td>/g, '<th>').replace(/<\/td>/g, '</th>')}</tr></thead>`)
+      result.push(`<thead><tr>${(tableRows[0] ?? '').replace(/<td>/g, '<th>').replace(/<\/td>/g, '</th>')}</tr></thead>`)
       if (tableRows.length > 1) {
         result.push(`<tbody>${tableRows.slice(1).map(r => `<tr>${r}</tr>`).join('')}</tbody>`)
       }
