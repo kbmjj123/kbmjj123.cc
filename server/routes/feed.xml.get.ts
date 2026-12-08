@@ -58,13 +58,13 @@ function loadPosts(): PostEntry[] {
       const match = content.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)
       if (!match) return null
 
-      const frontmatter = match[1]
-      const body = match[2]
+      const frontmatter = match[1] ?? ''
+      const body = match[2] ?? ''
 
       const getFm = (key: string): string => {
         const re = new RegExp(`^${key}:\\s*(.+)$`, 'm')
         const m = frontmatter.match(re)
-        return m ? m[1].trim().replace(/^["']|["']$/g, '') : ''
+        return m ? (m[1] ?? '').trim().replace(/^["']|["']$/g, '') : ''
       }
 
       const getFmArray = (key: string): string[] => {
@@ -72,7 +72,7 @@ function loadPosts(): PostEntry[] {
         // and multi-line: tags:\n  - "#a"\n  - "#b"
         const inline = frontmatter.match(new RegExp(`^${key}:\\s*\\[(.*?)\\]`, 'm'))
         if (inline) {
-          return inline[1]
+          return (inline[1] ?? '')
             .split(',')
             .map((t: string) => t.trim().replace(/^["']|["']$/g, ''))
             .filter(Boolean)
@@ -83,8 +83,8 @@ function loadPosts(): PostEntry[] {
         if (idx === -1) return []
         const items: string[] = []
         for (let i = idx + 1; i < lines.length; i++) {
-          const m = lines[i].match(/^\s+-\s+(.+)$/)
-          if (m) items.push(m[1].trim().replace(/^["']|["']$/g, ''))
+          const m = (lines[i] ?? '').match(/^\s+-\s+(.+)$/)
+          if (m) items.push((m[1] ?? '').trim().replace(/^["']|["']$/g, ''))
           else break
         }
         return items

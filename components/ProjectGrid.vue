@@ -7,7 +7,7 @@
 			itemtype="https://schema.org/SoftwareApplication"
 		>
 			<meta itemprop="applicationCategory" content="DeveloperApplication" />
-			<meta v-if="featured.shots?.length" itemprop="screenshot" :content="absoluteShot(featured.shots[0].src)" />
+			<meta v-if="screenshot(featured)" itemprop="screenshot" :content="screenshot(featured)" />
 			<div class="pf-body">
 				<div class="pf-label">★ FEATURED · FLAGSHIP PRODUCT</div>
 				<h3 class="name" itemprop="name">{{ featured.name }}</h3>
@@ -35,7 +35,7 @@
 			itemtype="https://schema.org/SoftwareApplication"
 		>
 			<meta itemprop="applicationCategory" content="DeveloperApplication" />
-			<meta v-if="project.shots?.length" itemprop="screenshot" :content="absoluteShot(project.shots[0].src)" />
+			<meta v-if="screenshot(project)" itemprop="screenshot" :content="screenshot(project)" />
 			<div class="pcard-top">
 				<span class="idx">#{{ String(i + 2).padStart(2, '0') }}</span>
 				<span class="status" :class="project.status">
@@ -70,10 +70,14 @@
 
 <script setup lang="ts">
 import type { PreviewImage } from '~/composables/useImagePreview'
-import { projects } from '~/data/projects'
+import { projects, type Project } from '~/data/projects'
 
 const SITE_ORIGIN = 'https://kbmjj123.cc'
 const absoluteShot = (src: string) => `${SITE_ORIGIN}${src}`
+const screenshot = (project: Project) => {
+  const src = project.shots?.[0]?.src
+  return src ? absoluteShot(src) : undefined
+}
 
 const featured = computed(() => projects.find(p => p.featured))
 const restProjects = computed(() => projects.filter(p => !p.featured))

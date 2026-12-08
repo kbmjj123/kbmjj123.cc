@@ -59,16 +59,16 @@ const postMeta = computed(() => {
   const raw = post.value
   if (!raw) return null
   const meta = typeof raw.meta === 'string' ? JSON.parse(raw.meta) : (raw.meta || {})
+  const extras = raw as unknown as Record<string, unknown>
   return {
     title: raw.title || '',
     date: meta.date || '',
     isoDate: toIsoDate(meta.date || ''),
     category: meta.category || '',
     tags: meta.tags || [] as string[],
-    readTime: meta.readTime || (typeof raw.readTime === 'object' ? raw.readTime.text : raw.readTime) || '',
+    readTime: meta.readTime || (typeof extras.readTime === 'object' ? (extras.readTime as { text?: string }).text : extras.readTime) || '',
     excerpt: raw.description || '',
     body: raw.body || null,
-		image: meta.image || '',
     image: meta.image || '',
     relatedPosts: meta.relatedPosts || [] as string[],
   }
@@ -86,17 +86,24 @@ const isoDate = computed(() => postMeta.value?.isoDate || '')
 const category = computed(() => postMeta.value?.category || '')
 const image = computed(() => postMeta.value?.image || '')
 const categorySlug = computed(() => category.value.toLowerCase().replace(/\s+/g, '-'))
-const tags = computed(() => postMeta.value?.tags || [])
+const tags = computed<string[]>(() => postMeta.value?.tags || [])
 const readTime = computed(() => postMeta.value?.readTime || '')
 const excerpt = computed(() => postMeta.value?.excerpt || '')
 const body = computed<any>(() => postMeta.value?.body || null)
 const relatedSlugs = computed<string[]>(() => postMeta.value?.relatedPosts || [])
 
+interface RelatedPostItem {
+  slug: string
+  title: string
+  category: string
+  readTime: string
+}
+
 // Fetch related posts data
 const { data: relatedPosts } = useAsyncData(`post-${slug}-related`, async () => {
   const slugs = relatedSlugs.value
-  if (!slugs.length) return []
-  const results = await Promise.all(
+  if (!slugs.length) return [] as RelatedPostItem[]
+  const results: (RelatedPostItem | null)[] = await Promise.all(
     slugs.map(s =>
       queryCollection('posts').path(`/posts/${s}`).first()
         .then(p => {
@@ -107,7 +114,7 @@ const { data: relatedPosts } = useAsyncData(`post-${slug}-related`, async () => 
         .catch(() => null)
     )
   )
-  return results.filter(Boolean)
+  return results.filter((p): p is RelatedPostItem => p !== null)
 })
 
 const relatedPostsForDisplay = computed(() => relatedPosts.value || [])
@@ -126,7 +133,7 @@ useSchemaOrg([
     '@type': 'BlogPosting',
     ...(isoDate.value ? { datePublished: isoDate.value } : {}),
     ...(isoDate.value ? { dateModified: isoDate.value } : {}),
-    ...(tags.value.length > 0 ? { keywords: tags.value.map(t => t.replace(/^#/, '')).join(', ') } : {}),
+    ...(tags.value.length > 0 ? { keywords: tags.value.map(t => t.replace(/^#/, '')) } : {}),
   }),
 ])
 

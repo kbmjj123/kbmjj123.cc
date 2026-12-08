@@ -101,7 +101,7 @@
           <span><span style="color:#f472b6;">♥</span> 2026 <span style="color:var(--accent-green);">kbmjj123.cc</span></span>
           <span style="font-size:9px;letter-spacing:0.5px;">✦ pixel · indie · craft ✦</span>
           <div style="display:flex;flex-wrap:wrap;gap:6px 12px;">
-            <a v-for="link in socialLinks" :key="link.label" :href="link.url" target="_blank" rel="noopener noreferrer" style="color:var(--text-muted);text-decoration:none;transition:color 0.15s;font-size:10px;" @mouseenter="$event.target.style.color='var(--accent-green)'" @mouseleave="$event.target.style.color='var(--text-muted)'">{{ link.label }}</a>
+            <a v-for="link in socialLinks" :key="link.label" :href="link.url" target="_blank" rel="noopener noreferrer" style="color:var(--text-muted);text-decoration:none;transition:color 0.15s;font-size:10px;" @mouseenter="setLinkColor($event, 'var(--accent-green)')" @mouseleave="setLinkColor($event, 'var(--text-muted)')">{{ link.label }}</a>
           </div>
         </footer>
       </div>
@@ -186,7 +186,7 @@ const tags = computed<TagCount[]>(() => {
   return [...tagMap.entries()].map(([tag, count]) => ({ tag, count })).sort((a, b) => b.count - a.count)
 })
 
-const postCount = computed(() => (sidebarPosts.value || []).filter(p => {
+const postCount = computed(() => (sidebarPosts.value || []).filter((p: { meta?: unknown }) => {
   const meta = typeof p.meta === 'string' ? JSON.parse(p.meta) : (p.meta || {})
   return !meta.draft
 }).length)
@@ -197,6 +197,11 @@ const daysSince = computed(() => {
   const now = new Date()
   return Math.floor((now.getTime() - start.getTime()) / 86400000)
 })
+
+function setLinkColor(e: MouseEvent, color: string) {
+  const el = e.target as HTMLElement | null
+  if (el) el.style.color = color
+}
 
 const socialLinks = computed(() => {
   const links: { label: string; url: string; videosOnly?: boolean }[] = [

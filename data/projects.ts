@@ -152,6 +152,30 @@ export const projects: Project[] = [
 		],
 	},
 	{
+		name: '▤ TinyCSV',
+		desc: 'Free CSV tools in one connected workflow. Open, clean, convert and analyze your files in the browser — a finished result moves into the next compatible tool without downloading and uploading again. Files stay in your browser by default.',
+		tags: ['#CSV', '#LocalFirst', '#PrivacyFirst', '#WebTools'],
+		links: [
+			{ label: 'Website', url: 'https://tinycsv.com' },
+		],
+		status: 'live',
+		shots: [
+			desktopShot('tinycsv', '01', 'TinyCSV homepage with connected CSV workflow'),
+		],
+	},
+	{
+		name: '📐 Paperfolio',
+		desc: 'Free printable paper templates and generators. Download print-ready graph, lined, dot grid, Cornell notes and isometric sheets, or set your own paper size, spacing and margins — no signup, all in your browser.',
+		tags: ['#Printable', '#Templates', '#BrowserTools', '#NoSignup'],
+		links: [
+			{ label: 'Website', url: 'https://paperfolio.cc' },
+		],
+		status: 'live',
+		shots: [
+			desktopShot('paperfolio', '01', 'Paperfolio homepage with printable paper templates'),
+		],
+	},
+	{
 		name: '💻 kbmjj123.cc',
 		desc: 'This very site — a pixel-styled indie dev log. Nuxt 4 + Cloudflare D1/R2/Pages, Nuxt Content v3. Full-text search, RSS, newsletter, dynamic OG images.',
 		tags: ['#Nuxt', '#Cloudflare', '#Tailwind', '#D1', '#R2'],
