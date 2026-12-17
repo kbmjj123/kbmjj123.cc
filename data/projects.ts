@@ -187,4 +187,28 @@ export const projects: Project[] = [
 			desktopShot('kbmjj123-cc', '01', 'kbmjj123.cc pixel-styled homepage'),
 		],
 	},
+	{
+		name: '🫧 poyotoy',
+		desc: 'Soft little browser toys you play with one finger. Tiny, squishy micro-games — grill mochi, flick coins, pounce cats — that load instantly in the browser, no install or sign-up. JA/EN interface.',
+		tags: ['#BrowserToys', '#MicroGames', '#OneFinger', '#JA/EN'],
+		links: [
+			{ label: 'Website', url: 'https://poyotoy.com' },
+		],
+		status: 'live',
+		shots: [
+			desktopShot('poyotoy', '01', 'poyotoy English homepage with soft one-finger browser toys'),
+		],
+	},
+	{
+		name: '📜 天天好運',
+		desc: 'A Taiwanese daily almanac (農民曆) and folk-culture guide. Gregorian/lunar dates, solar terms, holidays, daily 宜/忌, twelve two-hour periods (十二時辰) and traditional almanac fields — based on a fixed rule set with sources, UTC+8.',
+		tags: ['#Almanac', '#Taiwan', '#zhTW', '#Calendar', '#FolkCulture'],
+		links: [
+			{ label: 'Website', url: 'https://ttpray.com' },
+		],
+		status: 'live',
+		shots: [
+			desktopShot('ttpray', '01', 'ttpray daily almanac homepage in Traditional Chinese'),
+		],
+	},
 ]
